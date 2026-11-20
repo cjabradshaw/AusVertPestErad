@@ -1,0 +1,5 @@
+analysis_unit,method,viable,reason
+cats,helicopter,FALSE,Helicopter control is not a viable method for cats.
+foxes,helicopter,FALSE,Helicopter control is not a viable method for foxes.
+rabbits,helicopter,FALSE,Helicopter control is not a viable method for rabbits.
+cane_toads,helicopter,FALSE,Helicopter control is not a viable method for cane toads.

@@ -1,0 +1,5 @@
+helicopter_configuration,helicopter_hourly_low_2026_aud,helicopter_hourly_mode_2026_aud,helicopter_hourly_high_2026_aud
+conventional_light_turbine,2400,3000,3600
+conventional_h125,3200,3600,4200
+thermal_assisted_h125,3600,4300,5500
+none,0,0,0

@@ -1,0 +1,18 @@
+scientific_name,density_method,adult_mass_kg,allometry_applicable,lower_density_multiplier,upper_density_multiplier,direct_density_low_per_km2,direct_density_mode_per_km2,direct_density_high_per_km2,parameter_note
+Capra hircus,mammal_allometry,45,FALSE,0.3333333,3,0.1,1.4,6.5,see justification summary document
+Equus asinus,mammal_allometry,180,FALSE,0.3333333,3,0.25,0.85,5,see justification summary document
+Camelus dromedarius,mammal_allometry,600,FALSE,0.3333333,3,0.06,0.12,0.25,see justification summary document
+Sus scrofa,mammal_allometry,75,FALSE,0.3333333,3,0.4,1.03,3,see justification summary document
+Axis axis,mammal_allometry,50,FALSE,0.3333333,3,0.15,0.85,3,see justification summary document
+Axis porcinus,mammal_allometry,40,FALSE,0.3333333,3,0.15,0.85,3,see justification summary document
+Cervus elaphus,mammal_allometry,160,FALSE,0.3333333,3,0.15,0.85,3,see justification summary document
+Dama dama,mammal_allometry,70,FALSE,0.3333333,3,0.15,0.85,3,see justification summary document
+Cervus timorensis,mammal_allometry,100,FALSE,0.3333333,3,0.15,0.85,3,see justification summary document
+Cervus unicolor,mammal_allometry,180,FALSE,0.3333333,3,0.15,0.85,3,see justification summary document
+Equus caballus,mammal_allometry,400,FALSE,0.3333333,3,0.1,0.32,1.5,see justification summary document
+Bubalus bubalis,mammal_allometry,500,FALSE,0.3333333,3,0.25,0.6,1.55,see justification summary document
+Bos javanicus,mammal_allometry,600,FALSE,0.3333333,3,1.5,3,5,see justification summary document
+Felis catus,direct_density,3.85,FALSE,NA,NA,0.2,0.27,0.7,see justification summary document
+Vulpes vulpes,direct_density,5.5,FALSE,NA,NA,0.05,0.2,0.75,see justification summary document
+Oryctolagus cuniculus,direct_density,1.5,FALSE,NA,NA,4,30,260,see justification summary document
+Rhinella marina,direct_density,0.25,FALSE,NA,NA,1000,10000,300000,see justification summary document

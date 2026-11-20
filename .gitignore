@@ -1,0 +1,21 @@
+# Generated plots, reports, archives, and model outputs
+/plots/
+/archive/
+/data/output/
+/data/outputs/
+/refs/
+
+# Downloaded and locally cached raw data
+/data/raw/
+/data/input/rabbit_DB/
+
+# Local operating-system and R session files
+.DS_Store
+.Rhistory
+*.Rhistory
+~$*
+
+# Local GIS sidecar and temporary files
+*.gpkg-wal
+*.gpkg-shm
+*.tmp
