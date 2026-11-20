@@ -63,7 +63,8 @@ if (length(missing_taxa_columns) > 0) {
 
 density_parameters <- read.csv(density_path, stringsAsFactors = FALSE, na.strings = c("", "NA"))
 required_density_columns <- c(
-  "scientific_name", "density_method", "adult_mass_kg", "allometry_applicable",
+  "scientific_name", "density_method", "adult_mass_kg", "adult_mass_se_kg",
+  "allometry_applicable",
   "lower_density_multiplier", "upper_density_multiplier",
   "direct_density_low_per_km2", "direct_density_mode_per_km2",
   "direct_density_high_per_km2", "parameter_note"
@@ -77,6 +78,12 @@ if (length(missing_density_columns) > 0) {
     ),
     call. = FALSE
   )
+}
+if (any(!is.finite(density_parameters$adult_mass_kg)) ||
+    any(!is.finite(density_parameters$adult_mass_se_kg)) ||
+    any(density_parameters$adult_mass_kg <= 0) ||
+    any(density_parameters$adult_mass_se_kg < 0)) {
+  stop("Adult masses must be finite and positive, with non-negative standard errors.", call. = FALSE)
 }
 if (anyDuplicated(density_parameters$scientific_name)) {
   stop("density parameters must contain 1 row / scientific_name", call. = FALSE)

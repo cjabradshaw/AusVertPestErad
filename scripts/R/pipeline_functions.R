@@ -172,10 +172,19 @@ triangular_sample <- function(n, low, mode, high) {
   )
 }
 
+sample_adult_mass <- function(meanlog, sdlog, n) {
+  stats::rlnorm(
+    n = n,
+    meanlog = meanlog,
+    sdlog = sdlog
+  )
+}
+
 simulate_scenario <- function(
   scenario,
   draws,
   stages,
+  adult_mass_prior = NULL,
   functional_response_prior = NULL,
   helicopter_prior = NULL,
   helicopter_effort_prior = NULL,
@@ -203,6 +212,15 @@ simulate_scenario <- function(
     scenario[["density_mode_per_km2"]],
     scenario[["density_high_per_km2"]]
   )
+  adult_mass_kg <- if (is.null(adult_mass_prior)) {
+    rep(NA_real_, draws)
+  } else {
+    sample_adult_mass(
+      adult_mass_prior[["log_mean"]],
+      adult_mass_prior[["log_sd"]],
+      draws
+    )
+  }
   functional_response_scale <- rep(
     scenario[["functional_response_scale"]],
     draws
@@ -422,6 +440,7 @@ simulate_scenario <- function(
     analysis_unit = scenario[["analysis_unit"]],
     sampled_area_km2 = as.numeric(area),
     sampled_density_per_km2 = as.numeric(density),
+    adult_mass_kg = as.numeric(adult_mass_kg),
     helicopter_hourly_aud = as.numeric(helicopter_hourly_aud),
     helicopter_hours_per_animal = as.numeric(helicopter_hours_per_animal),
     vehicle_hourly_aud = as.numeric(vehicle_hourly_aud),
@@ -445,7 +464,8 @@ simulate_scenario <- function(
 
 summarise_draws <- function(draws) {
   metrics <- c(
-    "sampled_area_km2", "sampled_density_per_km2", "initial_population",
+    "sampled_area_km2", "sampled_density_per_km2", "adult_mass_kg",
+    "initial_population",
     "animals_removed", "total_cost_aud", "cost_per_animal_removed_aud"
   )
   summaries <- lapply(metrics, function(metric) {

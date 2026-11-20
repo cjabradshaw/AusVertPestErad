@@ -92,6 +92,7 @@ density_parameters <- read.csv(
 required_taxa_columns <- c("analysis_unit", "scientific_name")
 required_density_columns <- c(
   "scientific_name", "density_method",
+  "adult_mass_kg", "adult_mass_se_kg",
   "direct_density_low_per_km2", "direct_density_mode_per_km2",
   "direct_density_high_per_km2"
 )
@@ -106,6 +107,12 @@ required_columns <- function(data, columns, path) {
 }
 required_columns(taxa, required_taxa_columns, taxa_path)
 required_columns(density_parameters, required_density_columns, density_parameters_path)
+if (any(!is.finite(density_parameters$adult_mass_kg)) ||
+    any(!is.finite(density_parameters$adult_mass_se_kg)) ||
+    any(density_parameters$adult_mass_kg <= 0) ||
+    any(density_parameters$adult_mass_se_kg < 0)) {
+  stop("Adult masses must be finite and positive, with non-negative standard errors.", call. = FALSE)
+}
 if (anyDuplicated(density_parameters$scientific_name)) {
   stop("Density parameters must contain one row per scientific_name.", call. = FALSE)
 }
@@ -119,6 +126,32 @@ density_parameters <- merge(
 )
 if (anyNA(density_parameters$density_method)) {
   stop("Every configured taxon must have density parameters.", call. = FALSE)
+}
+adult_mass_priors <- unique(
+  density_parameters[
+    c("analysis_unit", "adult_mass_kg", "adult_mass_se_kg")
+  ]
+)
+if (anyDuplicated(adult_mass_priors$analysis_unit)) {
+  stop(
+    "Adult mass priors must be consistent within each analysis unit.",
+    call. = FALSE
+  )
+}
+adult_mass_priors$log_sd <- sqrt(
+  log(
+    1 + (adult_mass_priors$adult_mass_se_kg /
+      adult_mass_priors$adult_mass_kg)^2
+  )
+)
+adult_mass_priors$log_mean <- log(adult_mass_priors$adult_mass_kg) -
+  0.5 * adult_mass_priors$log_sd^2
+adult_mass_prior_rows <- match(
+  scenarios$analysis_unit,
+  adult_mass_priors$analysis_unit
+)
+if (anyNA(adult_mass_prior_rows)) {
+  stop("Every scenario analysis unit must have adult mass priors.", call. = FALSE)
 }
 density_parameters$density_low_per_km2 <-
   density_parameters$direct_density_low_per_km2
@@ -438,6 +471,7 @@ simulation_draws <- do.call(
       scenarios[index, ],
       draws = draws,
       stages = stages,
+      adult_mass_prior = adult_mass_priors[adult_mass_prior_rows[[index]], ],
       functional_response_prior = if (is.na(prior_index)) {
         NULL
       } else {
@@ -512,6 +546,11 @@ write.csv(
 write.csv(
   density_parameters,
   file.path(output_directory, "density_parameters_used.csv"),
+  row.names = FALSE
+)
+write.csv(
+  adult_mass_priors,
+  file.path(output_directory, "adult_mass_priors_used.csv"),
   row.names = FALSE
 )
 write.csv(

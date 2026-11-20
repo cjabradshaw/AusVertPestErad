@@ -109,6 +109,15 @@ Writes:
 
 The legacy allometric columns are retained for provenance but are not used by the current population or cost calculations.
 
+The `adult_mass_kg` and `adult_mass_se_kg` fields contain the supplied
+analysis-unit adult-mass means and standard errors. For each Monte Carlo draw,
+the pipeline converts these to lognormal parameters and samples a strictly
+positive adult mass. The deer mean and standard error are applied to each
+configured deer taxon. Sampled masses are recorded in `simulation_draws.csv`
+and the derived priors in `adult_mass_priors_used.csv`. Mass draws are
+currently reported for uncertainty and provenance; they do not override the
+direct-density fields used by the current population calculation.
+
 For rabbits, run `scripts/update_rabbit_database_density.R` before the distribution-density calculation. The script converts `RabbitsPerKm` using the recorded transect width, reduces repeated observations to a median per 10-km grid cell, and writes the 10th, 50th, and 90th percentiles as screening low/mode/high density scenarios. The database is a historical, spatially biased monitoring compilation, so these are not survey confidence intervals or a nationally representative abundance estimate. The DCCEEW 2026 probable-extent polygon remains the separate area input.
 
 Published values from a different year, region, habitat, or spatial support retained in `reference_benchmarks.csv` for comparison; must not be combined with ALA occupied-cell areas without reconciling differences
@@ -199,6 +208,8 @@ Cost outputs are:
 - `density_parameters_used.csv`, `functional_response_priors_used.csv`,
   `helicopter_configurations_used.csv`, `helicopter_taxon_configurations_used.csv`,
   `helicopter_effort_priors_used.csv`: applied ecological and helicopter inputs;
+- `adult_mass_priors_used.csv`: lognormal adult-mass prior parameters used for
+  positive mass draws;
 - `operational_cost_priors_used.csv`, `operational_rate_priors_used.csv`: applied operational priors;
 - `authoritative_distribution_scenarios_used.csv`,
   `control_method_constraints_used.csv`, and
