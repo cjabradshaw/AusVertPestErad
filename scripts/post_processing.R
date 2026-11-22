@@ -160,6 +160,10 @@ cost_bar_plt1 <- ggplot(summ_dat,
       axis.text.y = element_text(size = 12))
 cost_bar_plt1
 
+## export summ_dat
+setwd("~/Documents/GitHub/AusVertPestErad/data/output/")
+write.csv(summ_dat, "summ_dat.csv", row.names = FALSE)
+
 ## total sums
 tot_med_b <- sum(summ_dat$total_cost_aud_median)/1e9
 tot_lo_b <- sum(summ_dat$total_cost_aud_p05)/1e9
