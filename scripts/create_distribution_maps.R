@@ -112,6 +112,12 @@ if (!terra::same.crs(rabbit_probable_extent, grid)) {
     terra::crs(grid)
   )
 }
+rabbit_presence <- terra::rasterize(
+  rabbit_probable_extent,
+  grid,
+  field = 1,
+  touches = TRUE
+)
 if (!terra::same.crs(camel_density, grid)) {
   camel_density <- terra::project(camel_density, terra::crs(grid))
 }
@@ -155,16 +161,27 @@ for (index in seq_len(nrow(taxa))) {
     crs = "EPSG:4326"
   )
   projected_points <- terra::project(points, terra::crs(grid))
+  point_cells <- terra::cellFromXY(grid, terra::crds(projected_points))
+  point_cells <- point_cells[
+    !is.na(point_cells) &
+      !is.na(terra::values(cat_landmass)[point_cells])
+  ]
   occupied_cells <- sort(unique(
-    terra::cellFromXY(grid, terra::crds(projected_points))
+    point_cells
   ))
   occupied_cells <- occupied_cells[!is.na(occupied_cells)]
   presence <- grid
   terra::values(presence) <- NA
   presence[occupied_cells] <- 1
   has_cat_layer <- scientific_name == "Felis catus"
+  has_rabbit_layer <- scientific_name == "Oryctolagus cuniculus"
   if (has_cat_layer) {
     presence <- cat_landmass
+  } else if (has_rabbit_layer) {
+    presence <- terra::mask(
+      terra::cover(rabbit_presence, presence),
+      cat_landmass
+    )
   }
 
   map_path <- file.path(output_directory, paste0(file_stem, "_distribution.png"))
@@ -176,7 +193,7 @@ for (index in seq_len(nrow(taxa))) {
     has_camel_density <- scientific_name == "Camelus dromedarius"
     has_reference_panel <- has_pig_reference || has_cat_reference
     map_title <- if (has_rabbit_extent) {
-      sprintf("%s: DCCEEW probable extent and ALA occurrence", scientific_name)
+      sprintf("%s: DCCEEW extent plus ALA occurrence", scientific_name)
     } else if (has_cat_layer) {
       sprintf("%s: national landmass proxy and ALA occurrence", scientific_name)
     } else if (has_reference_panel) {

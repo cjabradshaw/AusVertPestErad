@@ -124,7 +124,7 @@ Published values from a different year, region, habitat, or spatial support reta
 
 ### 3. Create distribution maps
 
-`scripts/create_distribution_maps.R` creates one PNG map per taxon from the local ALA records. Each map shows occurrence records, the same occupied 20-km cells used by the abundance calculation, and an Australia outline. Deer maps overlay the combined ABARES 2026 verified and modelled occurrence raster; the rabbit map overlays the DCCEEW 2026 MaxEnt-threshold probable-extent polygon, not the model-extent layer. The pig map includes the official ABARES 2024 national relative-abundance map as a reference panel. Cats now use a national landmass proxy matching the authoritative 7.692-million-km² scenario area, with ALA records shown only as contextual points; the PestSmart national average-dry and wet-condition density model (Legge *et al.* 2017) remains a non-georeferenced reference panel.
+`scripts/create_distribution_maps.R` creates one PNG map per taxon from the local ALA records. Each map shows occurrence records, the same occupied 20-km cells used by the abundance calculation, and an Australia outline. Deer maps overlay the combined ABARES 2026 verified and modelled occurrence raster; the rabbit map uses the union of the DCCEEW 2026 probable-extent polygon and land-clipped ALA occupied cells, including Tasmania. The pig map includes the official ABARES 2024 national relative-abundance map as a reference panel. Cats use a national landmass proxy supported by land-clipped ALA records, including Tasmania; the PestSmart national average-dry and wet-condition density model (Legge *et al.* 2017) remains a non-georeferenced reference panel.
 
 ```sh
 Rscript scripts/create_distribution_maps.R \
@@ -145,8 +145,10 @@ This writes taxon-specific GeoTIFF and GeoPackage layers plus
 common 20-km Australian Albers grid; pigs use lower-CI, median, and upper-CI
 ABARES/CSIRO relative-intensity footprints; deer use the combined ABARES
 verified/modelled occurrence layer; rabbits use the DCCEEW probable-extent
-polygon rasterised to the common grid; and cats use the Australian landmass as
-a documented spatial proxy for the non-georeferenced national cat estimate.
+polygon unioned with land-clipped ALA occupied cells; and cats use the
+Australian landmass supported by land-clipped ALA records as a documented
+spatial proxy for the non-georeferenced national cat estimate. Both include
+Tasmania.
 Pig layers are relative-intensity footprints, not absolute abundance surfaces.
 The combined deer layer is shared across configured deer taxa because the
 source is not species-specific.
@@ -159,10 +161,11 @@ source is not species-specific.
 including the six configured deer taxa. It then applies the authoritative
 area scenarios in `data/input/authoritative_distribution_scenarios.csv` for
 pigs, deer, cats, and rabbits. The cat simulation therefore uses the national
-7.692-million-km² area scenario; the landmass proxy exported for mapping is
-not read by the cost runner. Pig areas are relative-intensity footprints, not
-absolute abundance estimates. Rabbit area comes only from the DCCEEW
-MaxEnt-threshold probable-extent layer; the model-extent layer is excluded.
+7.692-million-km² area scenario; the rabbit simulation uses the updated
+7.341-million-km² DCCEEW-plus-ALA union area. The spatial cat proxy exported
+for mapping is not read by the cost runner. Pig areas are relative-intensity footprints, not
+absolute abundance estimates. Rabbit area uses the DCCEEW MaxEnt-threshold probable extent unioned with
+land-clipped ALA cells; the model-extent layer is excluded.
 The runner enforces `data/input/control_method_constraints.csv`; helicopter
 costs and hours remain zero for cats, foxes, rabbits, and cane toads.
 

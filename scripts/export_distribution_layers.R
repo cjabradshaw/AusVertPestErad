@@ -160,12 +160,45 @@ for (index_row in seq_len(nrow(taxa))) {
   }
 
   if (analysis_unit == "rabbits") {
+    record_path <- file.path(
+      raw_directory,
+      paste0(gsub("[^a-z0-9]+", "_", tolower(scientific_name)), ".csv")
+    )
+    records <- read.csv(record_path, stringsAsFactors = FALSE)
+    coordinates <- records[
+      is.finite(records$decimalLatitude) &
+        is.finite(records$decimalLongitude),
+      c("decimalLongitude", "decimalLatitude")
+    ]
+    points <- terra::project(
+      terra::vect(
+        coordinates,
+        geom = c("decimalLongitude", "decimalLatitude"),
+        crs = "EPSG:4326"
+      ),
+      terra::crs(grid)
+    )
+    cells <- unique(terra::cellFromXY(grid, terra::crds(points)))
+    cells <- cells[
+      !is.na(cells) &
+        !is.na(terra::values(cat_landmass)[cells])
+    ]
+    ala_presence <- grid
+    terra::values(ala_presence) <- NA
+    ala_presence[cells] <- 1
+    rabbit_combined <- terra::mask(
+      terra::cover(rabbit_presence, ala_presence),
+      cat_landmass
+    )
     index[[length(index) + 1L]] <- write_layer(
-      rabbit_presence,
-      "rabbits_probable_extent",
-      "DCCEEW MaxEnt-threshold probable extent",
+      rabbit_combined,
+      "rabbits_probable_extent_plus_ala",
+      "DCCEEW probable extent plus ALA occupied 20-km cells",
       authoritative_row$distribution_source,
-      authoritative_row$distribution_rule,
+      paste0(
+        authoritative_row$distribution_rule,
+        " Unioned with land-clipped ALA occurrence cells, including Tasmania."
+      ),
       analysis_unit
     )
     processed_units <- c(processed_units, analysis_unit)
@@ -173,14 +206,41 @@ for (index_row in seq_len(nrow(taxa))) {
   }
 
   if (analysis_unit == "cats") {
+    record_path <- file.path(
+      raw_directory,
+      paste0(gsub("[^a-z0-9]+", "_", tolower(scientific_name)), ".csv")
+    )
+    records <- read.csv(record_path, stringsAsFactors = FALSE)
+    coordinates <- records[
+      is.finite(records$decimalLatitude) &
+        is.finite(records$decimalLongitude),
+      c("decimalLongitude", "decimalLatitude")
+    ]
+    points <- terra::project(
+      terra::vect(
+        coordinates,
+        geom = c("decimalLongitude", "decimalLatitude"),
+        crs = "EPSG:4326"
+      ),
+      terra::crs(grid)
+    )
+    cells <- unique(terra::cellFromXY(grid, terra::crds(points)))
+    cells <- cells[
+      !is.na(cells) &
+        !is.na(terra::values(cat_landmass)[cells])
+    ]
+    ala_presence <- grid
+    terra::values(ala_presence) <- NA
+    ala_presence[cells] <- 1
+    cat_distribution <- terra::cover(cat_landmass, ala_presence)
     index[[length(index) + 1L]] <- write_layer(
-      cat_landmass,
-      "cats_national_landmass_proxy",
-      "National landmass distribution proxy",
+      cat_distribution,
+      "cats_national_landmass_plus_ala",
+      "National landmass proxy plus land-clipped ALA occurrence",
       authoritative_row$distribution_source,
       paste0(
         authoritative_row$distribution_rule,
-        " Spatial geometry is a landmass proxy because the source is not georeferenced."
+        " Spatial geometry is a landmass proxy supplemented by land-clipped ALA records, including Tasmania."
       ),
       analysis_unit
     )

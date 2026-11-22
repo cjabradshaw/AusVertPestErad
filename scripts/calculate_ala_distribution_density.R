@@ -14,8 +14,13 @@ get_option <- function(name, default = NULL) {
   default
 }
 
-if (!requireNamespace("terra", quietly = TRUE)) {
-  stop("install terra package before calculating spatial distributions", call. = FALSE)
+for (package in c("terra", "rnaturalearth")) {
+  if (!requireNamespace(package, quietly = TRUE)) {
+    stop(
+      sprintf("install %s package before calculating spatial distributions", package),
+      call. = FALSE
+    )
+  }
 }
 
 taxa_path <- get_option("--taxa", "data/input/ala_taxa.csv")
@@ -151,6 +156,14 @@ rabbit_presence <- terra::rasterize(
 )
 rabbit_occupied_cells <- which(!is.na(terra::values(rabbit_presence)))
 rabbit_area_km2 <- sum(terra::expanse(rabbit_probable_extent, unit = "km"))
+aus_land <- terra::project(
+  terra::vect(rnaturalearth::ne_countries(
+    country = "Australia",
+    returnclass = "sf"
+  )),
+  terra::crs(grid)
+)
+land_presence <- terra::rasterize(aus_land, grid, field = 1, touches = TRUE)
 taxon_summaries <- vector("list", nrow(taxa))
 taxon_cells <- vector("list", nrow(taxa))
 
@@ -183,10 +196,25 @@ for (index in seq_len(nrow(taxa))) {
   points <- terra::vect(coordinates, geom = c("decimalLongitude", "decimalLatitude"), crs = "EPSG:4326")
   projected_points <- terra::project(points, "EPSG:3577")
   is_rabbit <- scientific_name == "Oryctolagus cuniculus"
+  is_cat <- scientific_name == "Felis catus"
+  ala_cells <- unique(terra::cellFromXY(grid, terra::crds(projected_points)))
+  ala_cells <- ala_cells[
+    !is.na(ala_cells) &
+      !is.na(terra::values(land_presence)[ala_cells])
+  ]
+  ala_presence <- grid
+  terra::values(ala_presence) <- NA
+  ala_presence[ala_cells] <- 1
   occupied_cells <- if (is_rabbit) {
-    rabbit_occupied_cells
+    combined_presence <- terra::mask(
+      terra::cover(rabbit_presence, ala_presence),
+      land_presence
+    )
+    which(!is.na(terra::values(combined_presence)))
+  } else if (is_cat) {
+    which(!is.na(terra::values(land_presence)))
   } else {
-    sort(unique(terra::cellFromXY(grid, terra::crds(projected_points))))
+    sort(ala_cells)
   }
   occupied_cells <- occupied_cells[!is.na(occupied_cells)]
   eligible <- length(occupied_cells) >= minimum_cells
@@ -196,10 +224,16 @@ for (index in seq_len(nrow(taxa))) {
     scientific_name = scientific_name,
     ala_records = nrow(coordinates),
     occupied_cells = length(occupied_cells),
-    occupied_area_km2 = if (is_rabbit) rabbit_area_km2 else length(occupied_cells) * cell_area_km2,
+    occupied_area_km2 = if (is_rabbit) {
+      length(occupied_cells) * cell_area_km2
+    } else {
+      length(occupied_cells) * cell_area_km2
+    },
     eligible_for_area_scenario = eligible,
     distribution_method = if (is_rabbit) {
-      "DCCEEW 2026 MaxEnt-threshold probable extent"
+      "DCCEEW 2026 probable extent plus land-clipped ALA occupied cells"
+    } else if (is_cat) {
+      "Australia landmass proxy supported by land-clipped ALA occupied cells"
     } else {
       "ALA occupied 20 km cells"
     },
