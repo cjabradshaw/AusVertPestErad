@@ -31,6 +31,7 @@ if (!file.exists(fixed_cost_prior_module)) {
 source(fixed_cost_prior_module)
 
 input_path <- get_option("--input", "data/input/scenarios.csv")
+
 taxa_path <- get_option("--taxa", "data/input/ala_taxa.csv")
 density_parameters_path <- get_option(
   "--density-parameters",
@@ -76,6 +77,10 @@ output_directory <- get_option("--output", "data/output")
 draws <- as.integer(get_option("--draws", "10000"))
 stages <- as.integer(get_option("--stages", "20"))
 seed <- as.integer(get_option("--seed", "20261115"))
+target_residual_fraction_option <- get_option(
+  "--target-residual-fraction",
+  get_option("--target-fraction", NULL)
+)
 
 if (is.na(draws) || draws < 1 || is.na(stages) || stages < 1 || is.na(seed)) {
   stop("--draws, --stages, and --seed must be positive integers.", call. = FALSE)
@@ -83,6 +88,23 @@ if (is.na(draws) || draws < 1 || is.na(stages) || stages < 1 || is.na(seed)) {
 
 set.seed(seed)
 scenarios <- read_scenarios(input_path)
+if (!is.null(target_residual_fraction_option)) {
+  target_residual_fraction <- suppressWarnings(
+    as.numeric(target_residual_fraction_option)
+  )
+  if (
+    length(target_residual_fraction) != 1L ||
+      !is.finite(target_residual_fraction) ||
+      target_residual_fraction < 0 ||
+      target_residual_fraction >= 1
+  ) {
+    stop(
+      "--target-residual-fraction must be a finite number >= 0 and < 1.",
+      call. = FALSE
+    )
+  }
+  scenarios$target_residual_fraction <- target_residual_fraction
+}
 taxa <- read.csv(taxa_path, stringsAsFactors = FALSE)
 density_parameters <- read.csv(
   density_parameters_path,
@@ -493,7 +515,29 @@ simulation_draws <- do.call(
     )
   })
 )
+simulation_draws$draw_index <- rep(seq_len(draws), times = nrow(scenarios))
 summary <- summarise_draws(simulation_draws)
+total_cost_by_draw <- rowSums(matrix(
+  simulation_draws$total_cost_aud,
+  nrow = draws,
+  ncol = nrow(scenarios),
+  byrow = FALSE
+))
+total_cost_summary <- data.frame(
+  target_residual_fraction = unique(scenarios$target_residual_fraction),
+  total_cost_aud_p05 = unname(stats::quantile(
+    total_cost_by_draw,
+    probs = 0.05,
+    names = FALSE
+  )),
+  total_cost_aud_median = stats::median(total_cost_by_draw),
+  total_cost_aud_p95 = unname(stats::quantile(
+    total_cost_by_draw,
+    probs = 0.95,
+    names = FALSE
+  )),
+  stringsAsFactors = FALSE
+)
 cost_benchmarks <- read.csv(cost_benchmarks_path, stringsAsFactors = FALSE)
 required_benchmark_columns <- c(
   "analysis_unit", "benchmark_name", "programme_area_km2",
@@ -536,6 +580,11 @@ write.csv(
 write.csv(
   summary,
   file.path(output_directory, "scenario_summary.csv"),
+  row.names = FALSE
+)
+write.csv(
+  total_cost_summary,
+  file.path(output_directory, "total_cost_summary.csv"),
   row.names = FALSE
 )
 write.csv(

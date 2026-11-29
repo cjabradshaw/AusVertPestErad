@@ -132,7 +132,7 @@ if (length(missing_benchmark_columns) > 0) {
 grid <- terra::rast(
   xmin = -2500000,
   xmax = 2500000,
-  ymin = -4500000,
+  ymin = -5000000,
   ymax = -500000,
   resolution = resolution_metres,
   crs = "EPSG:3577"

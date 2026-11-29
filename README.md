@@ -148,7 +148,10 @@ verified/modelled occurrence layer; rabbits use the DCCEEW probable-extent
 polygon unioned with land-clipped ALA occupied cells; and cats use the
 Australian landmass supported by land-clipped ALA records as a documented
 spatial proxy for the non-georeferenced national cat estimate. Both include
-Tasmania.
+Tasmania. Separate `cats_ala_occupied_cells` and
+`rabbits_ala_occupied_cells` layers are exported so the ALA contribution
+remains visible even where it is contained within the broader national
+footprint.
 Pig layers are relative-intensity footprints, not absolute abundance surfaces.
 The combined deer layer is shared across configured deer taxa because the
 source is not species-specific.
@@ -162,7 +165,7 @@ including the six configured deer taxa. It then applies the authoritative
 area scenarios in `data/input/authoritative_distribution_scenarios.csv` for
 pigs, deer, cats, and rabbits. The cat simulation therefore uses the national
 7.692-million-km² area scenario; the rabbit simulation uses the updated
-7.341-million-km² DCCEEW-plus-ALA union area. The spatial cat proxy exported
+7.420-million-km² DCCEEW-plus-ALA union area. The spatial cat proxy exported
 for mapping is not read by the cost runner. Pig areas are relative-intensity footprints, not
 absolute abundance estimates. Rabbit area uses the DCCEEW MaxEnt-threshold probable extent unioned with
 land-clipped ALA cells; the model-extent layer is excluded.
@@ -195,6 +198,25 @@ Rscript scripts/run_pipeline.R \
   --stages=20 \
   --seed=20261115
 ```
+
+To apply one residual target fraction to every taxon without creating a
+separate scenario file, add for example:
+
+```sh
+Rscript scripts/run_pipeline.R \
+  --input=data/input/scenarios.csv \
+  --target-residual-fraction=0.0001 \
+  --output=data/output/target_0001
+```
+
+`--target-fraction` is accepted as an alias. The value must be finite and
+between 0 (inclusive) and 1 (exclusive), and the applied value is recorded in
+`scenario_inputs_used.csv`.
+
+`total_cost_summary.csv` reports the aggregate cost across all taxa by
+Monte Carlo draw. Use its median, P05, and P95 columns for total-cost plots;
+do not interpret the sums of the per-taxon quantiles in
+`scenario_summary.csv` as aggregate quantiles.
 
 Each scenario specifies low, mode, and high occupied area and density,
 surveillance and verification costs, legacy operational fields retained for

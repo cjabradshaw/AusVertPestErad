@@ -66,7 +66,7 @@ if (length(setdiff(required_authoritative, names(authoritative))) > 0) {
 grid <- terra::rast(
   xmin = -2500000,
   xmax = 2500000,
-  ymin = -4500000,
+  ymin = -5000000,
   ymax = -500000,
   resolution = resolution_metres,
   crs = "EPSG:3577"
@@ -186,6 +186,14 @@ for (index_row in seq_len(nrow(taxa))) {
     ala_presence <- grid
     terra::values(ala_presence) <- NA
     ala_presence[cells] <- 1
+    index[[length(index) + 1L]] <- write_layer(
+      ala_presence,
+      "rabbits_ala_occupied_cells",
+      "Land-clipped ALA occupied 20-km cells",
+      "Atlas of Living Australia records",
+      "Finite Australian occurrence coordinates, including Tasmania, assigned to the common EPSG:3577 20-km grid.",
+      analysis_unit
+    )
     rabbit_combined <- terra::mask(
       terra::cover(rabbit_presence, ala_presence),
       cat_landmass
@@ -232,6 +240,14 @@ for (index_row in seq_len(nrow(taxa))) {
     ala_presence <- grid
     terra::values(ala_presence) <- NA
     ala_presence[cells] <- 1
+    index[[length(index) + 1L]] <- write_layer(
+      ala_presence,
+      "cats_ala_occupied_cells",
+      "Land-clipped ALA occupied 20-km cells",
+      "Atlas of Living Australia records",
+      "Finite Australian occurrence coordinates, including Tasmania, assigned to the common EPSG:3577 20-km grid.",
+      analysis_unit
+    )
     cat_distribution <- terra::cover(cat_landmass, ala_presence)
     index[[length(index) + 1L]] <- write_layer(
       cat_distribution,

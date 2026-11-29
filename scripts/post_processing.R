@@ -165,9 +165,17 @@ setwd("~/Documents/GitHub/AusVertPestErad/data/output/")
 write.csv(summ_dat, "summ_dat.csv", row.names = FALSE)
 
 ## total sums
-tot_med_b <- sum(summ_dat$total_cost_aud_median)/1e9
-tot_lo_b <- sum(summ_dat$total_cost_aud_p05)/1e9
-tot_up_b <- sum(summ_dat$total_cost_aud_p95)/1e9
+total_summary_path <- "total_cost_summary.csv"
+if (file.exists(total_summary_path)) {
+  total_summary <- read.csv(total_summary_path, stringsAsFactors = FALSE)
+  tot_med_b <- total_summary$total_cost_aud_median[[1]] / 1e9
+  tot_lo_b <- total_summary$total_cost_aud_p05[[1]] / 1e9
+  tot_up_b <- total_summary$total_cost_aud_p95[[1]] / 1e9
+} else {
+  tot_med_b <- sum(summ_dat$total_cost_aud_median) / 1e9
+  tot_lo_b <- sum(summ_dat$total_cost_aud_p05) / 1e9
+  tot_up_b <- sum(summ_dat$total_cost_aud_p95) / 1e9
+}
 print(paste("total cost = A$", round(tot_med_b,4), " (billion)", sep=""))
 print(paste("($", round(tot_lo_b,4), " to $", round(tot_up_b,4), " billion)", sep=""))
 

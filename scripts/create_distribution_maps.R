@@ -85,7 +85,7 @@ if (length(missing_taxa_columns) > 0) {
 grid <- terra::rast(
   xmin = -2500000,
   xmax = 2500000,
-  ymin = -4500000,
+  ymin = -5000000,
   ymax = -500000,
   resolution = resolution_metres,
   crs = "EPSG:3577"
@@ -166,6 +166,9 @@ for (index in seq_len(nrow(taxa))) {
     !is.na(point_cells) &
       !is.na(terra::values(cat_landmass)[point_cells])
   ]
+  ala_presence <- grid
+  terra::values(ala_presence) <- NA
+  ala_presence[sort(unique(point_cells))] <- 1
   occupied_cells <- sort(unique(
     point_cells
   ))
@@ -253,6 +256,14 @@ for (index in seq_len(nrow(taxa))) {
       col = grDevices::adjustcolor("#F4A261", alpha.f = 0.55),
       legend = FALSE
     )
+    if (has_cat_layer || has_rabbit_layer) {
+      terra::plot(
+        ala_presence,
+        add = TRUE,
+        col = grDevices::adjustcolor("#6A1B9A", alpha.f = 0.85),
+        legend = FALSE
+      )
+    }
     terra::plot(australia, add = TRUE, border = "#3D3D3D", lwd = 0.8)
     legend_labels <- c(
       if (has_deer_layer) {
@@ -261,6 +272,7 @@ for (index in seq_len(nrow(taxa))) {
       if (has_rabbit_extent) "DCCEEW 2026 probable rabbit extent",
       if (has_camel_density) "2008 SoE camel density (animals/km2)",
       if (has_cat_layer) "National landmass distribution proxy",
+      if (has_cat_layer || has_rabbit_layer) "Land-clipped ALA occupied 20 km cell",
       if (show_points) "ALA occurrence record",
       if (!has_cat_layer) "Occupied 20 km cell"
     )
@@ -269,6 +281,7 @@ for (index in seq_len(nrow(taxa))) {
       if (has_rabbit_extent) 15,
       if (has_camel_density) 15,
       if (has_cat_layer) 15,
+      if (has_cat_layer || has_rabbit_layer) 15,
       if (show_points) 16,
       if (!has_cat_layer) 15
     )
@@ -277,6 +290,7 @@ for (index in seq_len(nrow(taxa))) {
       if (has_rabbit_extent) "#43A047",
       if (has_camel_density) "#D95F02",
       if (has_cat_layer) "#F4A261",
+      if (has_cat_layer || has_rabbit_layer) "#6A1B9A",
       if (show_points) "#2A6FBB",
       if (!has_cat_layer) "#F4A261"
     )
