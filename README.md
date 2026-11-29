@@ -204,3 +204,6 @@ current implementation deliberately keeps following distinctions:
 - disease-model culling rates for buffalo not generic eradication efficacy estimates
 
 Use source register, density parameter notes, and benchmark interpretation fields when updating assumptions. Preserve units, source, geography, time period, & whether a value is reported or assumed.
+<br>
+<br>
+<p><a href="https://www.flinders.edu.au"><img align="bottom-left" src="www/Flinders_University_Logo_Stacked_RGB_Master.png" alt="Flinders University" height="80" style="margin-top: 20px"></a> <a href="https://globalecologyflinders.com"><img align="bottom-left" src="www/GEL Logo Kaurna New Transp.png" alt="GEL logo" height="100" style="margin-top: 20px"></a></p>
