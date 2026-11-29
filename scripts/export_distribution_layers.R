@@ -14,7 +14,7 @@ get_option <- function(name, default = NULL) {
 
 for (package in c("terra", "rnaturalearth")) {
   if (!requireNamespace(package, quietly = TRUE)) {
-    stop(sprintf("Install the %s package before exporting distribution layers.", package), call. = FALSE)
+    stop(sprintf("install %s package before exporting distribution layers", package), call. = FALSE)
   }
 }
 
@@ -43,12 +43,12 @@ output_directory <- get_option(
 resolution_metres <- as.integer(get_option("--resolution-metres", "20000"))
 
 if (is.na(resolution_metres) || resolution_metres <= 0) {
-  stop("--resolution-metres must be a positive integer.", call. = FALSE)
+  stop("--resolution-metres must be a positive integer", call. = FALSE)
 }
 for (path in c(taxa_path, raw_directory, authoritative_path,
                rabbit_extent_path, pig_layer_path, deer_layer_path)) {
   if (!file.exists(path) && !dir.exists(path)) {
-    stop(sprintf("Missing spatial input: %s", path), call. = FALSE)
+    stop(sprintf("missing spatial input: %s", path), call. = FALSE)
   }
 }
 
@@ -60,7 +60,7 @@ if (length(setdiff(required_taxa, names(taxa))) > 0) {
   stop("The taxa file is missing required columns.", call. = FALSE)
 }
 if (length(setdiff(required_authoritative, names(authoritative))) > 0) {
-  stop("The authoritative distribution file is missing provenance columns.", call. = FALSE)
+  stop("authoritative distribution file missing provenance columns", call. = FALSE)
 }
 
 grid <- terra::rast(
@@ -123,7 +123,7 @@ for (index_row in seq_len(nrow(taxa))) {
     drop = FALSE
   ]
   if (nrow(authoritative_row) > 1) {
-    stop(sprintf("Multiple authoritative rows for %s.", analysis_unit), call. = FALSE)
+    stop(sprintf("multiple authoritative rows for %s", analysis_unit), call. = FALSE)
   }
 
   if (analysis_unit == "pigs") {
@@ -137,7 +137,7 @@ for (index_row in seq_len(nrow(taxa))) {
         stem,
         "ABARES/CSIRO relative-intensity footprint",
         authoritative_row$distribution_source,
-        paste0("Cells with log relative intensity >= log(0.001); ", layer_name),
+        paste0("cells with log relative intensity ≥ log(0.001); ", layer_name),
         analysis_unit
       )
     }
@@ -189,9 +189,9 @@ for (index_row in seq_len(nrow(taxa))) {
     index[[length(index) + 1L]] <- write_layer(
       ala_presence,
       "rabbits_ala_occupied_cells",
-      "Land-clipped ALA occupied 20-km cells",
+      "land-clipped ALA occupied 20-km cells",
       "Atlas of Living Australia records",
-      "Finite Australian occurrence coordinates, including Tasmania, assigned to the common EPSG:3577 20-km grid.",
+      "finite Australian occurrence coordinates, including Tasmania, assigned to common EPSG:3577 20-km grid",
       analysis_unit
     )
     rabbit_combined <- terra::mask(
@@ -205,7 +205,7 @@ for (index_row in seq_len(nrow(taxa))) {
       authoritative_row$distribution_source,
       paste0(
         authoritative_row$distribution_rule,
-        " Unioned with land-clipped ALA occurrence cells, including Tasmania."
+        " unioned with land-clipped ALA occurrence cells, including Tasmania"
       ),
       analysis_unit
     )
@@ -243,20 +243,20 @@ for (index_row in seq_len(nrow(taxa))) {
     index[[length(index) + 1L]] <- write_layer(
       ala_presence,
       "cats_ala_occupied_cells",
-      "Land-clipped ALA occupied 20-km cells",
+      "land-clipped ALA occupied 20-km cells",
       "Atlas of Living Australia records",
-      "Finite Australian occurrence coordinates, including Tasmania, assigned to the common EPSG:3577 20-km grid.",
+      "finite Australian occurrence coordinates, including Tasmania, assigned to common EPSG:3577 20-km grid",
       analysis_unit
     )
     cat_distribution <- terra::cover(cat_landmass, ala_presence)
     index[[length(index) + 1L]] <- write_layer(
       cat_distribution,
       "cats_national_landmass_plus_ala",
-      "National landmass proxy plus land-clipped ALA occurrence",
+      "national landmass proxy + land-clipped ALA occurrence",
       authoritative_row$distribution_source,
       paste0(
         authoritative_row$distribution_rule,
-        " Spatial geometry is a landmass proxy supplemented by land-clipped ALA records, including Tasmania."
+        " spatial geometry is landmass proxy supplemented by land-clipped ALA records, including Tasmania"
       ),
       analysis_unit
     )
@@ -266,7 +266,7 @@ for (index_row in seq_len(nrow(taxa))) {
 
   record_path <- file.path(raw_directory, paste0(file_stem, ".csv"))
   if (!file.exists(record_path)) {
-    stop(sprintf("Missing ALA records: %s", record_path), call. = FALSE)
+    stop(sprintf("missing ALA records: %s", record_path), call. = FALSE)
   }
   records <- read.csv(record_path, stringsAsFactors = FALSE)
   coordinates <- records[
@@ -274,7 +274,7 @@ for (index_row in seq_len(nrow(taxa))) {
     c("decimalLongitude", "decimalLatitude")
   ]
   if (nrow(coordinates) == 0) {
-    stop(sprintf("No finite ALA coordinates found for %s.", scientific_name), call. = FALSE)
+    stop(sprintf("no finite ALA coordinates found for %s", scientific_name), call. = FALSE)
   }
   points <- terra::vect(
     coordinates,
@@ -292,7 +292,7 @@ for (index_row in seq_len(nrow(taxa))) {
     paste0(file_stem, "_ala_occupied_cells"),
     "ALA occurrence-derived occupied 20-km cells",
     "Atlas of Living Australia records",
-    "Finite occurrence coordinates assigned to the common EPSG:3577 20-km grid.",
+    "finite occurrence coordinates assigned to common EPSG:3577 20-km grid",
     analysis_unit
   )
   processed_units <- c(processed_units, analysis_unit)
