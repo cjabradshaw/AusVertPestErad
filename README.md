@@ -24,7 +24,8 @@ provenance registers, and retrieval instructions rather than large downloaded
 data products. `.gitignore` excludes the requested `/plots/`, `/data/outputs/`,
 `/refs/`, and `/archive/` paths, as well as the active generated
 `/data/output/`, downloaded `/data/raw/`, and local
-`/data/input/rabbit_DB/` directories.
+`/data/input/rabbit_DB/` directories. The excluded local analysis data are
+available from the author upon request.
 
 Do not commit the large source files simply to make a local checkout
 self-contained. Keep the source URLs and interpretation notes in

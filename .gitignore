@@ -10,24 +10,24 @@
 /data/input/rabbit_DB/
 
 # data ranges
-/data/input/density_parameters.csv/
+/data/input/density_parameters.csv
 
 # cost ranges & priors
-/data/input/functional_response_priors/
-/data/input/helicopter_configurations.csv/
-/data/input/helicopter_effort_priors.csv/
-/data/input/operational_cost_priors.csv/
-/data/input/operational_rate_priors.csv/
-/data/input/scenarios.csv/
+/data/input/functional_response_priors.csv
+/data/input/helicopter_configurations.csv
+/data/input/helicopter_effort_priors.csv
+/data/input/operational_cost_priors.csv
+/data/input/operational_rate_priors.csv
+/data/input/scenarios.csv
 
 # sources & benchmarks
-/data/input/cost_validation_benchmarks.csv/
-/data/input/source_register.csv/
-/data/input/parameter_source_register.csv/
-/data/input/reference_benchmarks.csv/
-/data/input/authoritative_distribution_scenarios.csv/
-/data/input/parameter_provenance_ledger.csv/
-/data/input/national_distribution_source_audit.csv/
+/data/input/cost_validation_benchmarks.csv
+/data/input/source_register.csv
+/data/input/parameter_source_register.csv
+/data/input/reference_benchmarks.csv
+/data/input/authoritative_distribution_scenarios.csv
+/data/input/parameter_provenance_ledger.csv
+/data/input/national_distribution_source_audit.csv
 
 
 # local operating-system and R session files
