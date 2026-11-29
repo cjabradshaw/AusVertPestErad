@@ -1,7 +1,7 @@
 # Australian vertebrate pest eradication cost scenarios
-Professor Corey J. A. Bradshaw</br>
-Global Ecology | Partuyarta Ngadluku Wardli Kuu</br>
-Flinders University</br>
+Professor <a href="https://globalecologyflinders.com/people/#CJAB">Corey J. A. Bradshaw</a></br>
+<a href="https://globalecologyflinders.com">Global Ecology</a> | <em>Partuyarta Ngadluku Wardli Kuu</em></br>
+<a href="https://flinders.edu.au">Flinders University</a></br>
 
 Implements a R pipeline for comparing the order of magnitude costs, uncertainty, and likely tractability of continent-wide eradication scenarios for Australia's major vertebrate pest animals:
 
@@ -17,7 +17,7 @@ Bradshaw, CJA, J Gough, S Farquhar, C Booth, B Page. Continental-scale managemen
 
 ## requirements
 
-Run commands from the repository root with R 4.6 or later. Spatial workflow requires `terra` and `rnaturalearth`; <a href="http://ala.org.au">Atlas of Living Australia</a> (ALA) downloads also require `galah`.
+Run commands from repository root with R 4.6 or later. Spatial workflow requires `terra` and `rnaturalearth`; <a href="http://ala.org.au">Atlas of Living Australia</a> (ALA) downloads also require `galah`.
 
 ```r
 install.packages(c("terra", "rnaturalearth", "galah"))
