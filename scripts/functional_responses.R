@@ -5,7 +5,6 @@ library(tidyr)
 library(ggplot2)
 library(scales)
 
-setwd("~/Documents/GitHub/AusVertPestErad")
 pars <- read_csv(
   "data/output/scenario_inputs_used.csv",
   show_col_types = FALSE
@@ -51,9 +50,9 @@ functional_response_plot <- ggplot(
     labels = label_number()
   ) +
   labs(
-    x = "Proportion of initial population removed",
-    y = "Relative effort multiplier",
-    colour = "Analysis unit"
+    x = "proportion of initial population removed",
+    y = "relative effort multiplier",
+    colour = "analysis unit"
   ) +
   theme_bw() +
   theme(
@@ -73,5 +72,4 @@ functional_response_plot
 
 ## export plot_dat
 head(plot_dat)
-setwd("~/Documents/GitHub/AusVertPestErad/plots")
 write.csv(plot_dat, "funct_resp_plot_dat.csv")
