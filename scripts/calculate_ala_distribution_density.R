@@ -1,5 +1,3 @@
-setwd("~/Documents/GitHub/AusVertPestErad")
-
 get_option <- function(name, default = NULL) {
   arguments <- commandArgs(trailingOnly = TRUE)
   equals_prefix <- paste0(name, "=")
@@ -231,7 +229,7 @@ for (index in seq_len(nrow(taxa))) {
     },
     eligible_for_area_scenario = eligible,
     distribution_method = if (is_rabbit) {
-      "DCCEEW 2026 probable extent plus land-clipped ALA occupied cells"
+      "DCCEEW 2026 probable extent + land-clipped ALA occupied cells"
     } else if (is_cat) {
       "Australia landmass proxy supported by land-clipped ALA occupied cells"
     } else {
