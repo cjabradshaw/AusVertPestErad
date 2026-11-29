@@ -13,7 +13,7 @@ get_option <- function(name, default = NULL) {
 }
 
 if (!requireNamespace("sf", quietly = TRUE)) {
-  stop("Install the sf package before downloading the rabbit probable-extent layer.", call. = FALSE)
+  stop("install sf package before downloading rabbit probable-extent layer", call. = FALSE)
 }
 
 download_url <- get_option(
