@@ -8,7 +8,6 @@ library(terra)
 library(rnaturalearth)
 
 ## import summary data
-setwd("~/Documents/GitHub/AusVertPestErad/data/output/")
 summ_dat <- read.csv("scenario_summary.csv",
                       header = TRUE,
                       stringsAsFactors = FALSE)
