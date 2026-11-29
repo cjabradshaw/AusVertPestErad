@@ -1,5 +1,3 @@
-setwd("~/Documents/GitHub/AusVertPestErad")
-
 get_option <- function(name, default = NULL) {
   arguments <- commandArgs(trailingOnly = TRUE)
   equals_prefix <- paste0(name, "=")
@@ -21,7 +19,7 @@ if (!requireNamespace("galah", quietly = TRUE)) {
 ala_email <- "cjabradshaw@gmail.com"
 #ala_email <- trimws(Sys.getenv("ALA_EMAIL", unset = ""))
 if (!nzchar(ala_email)) {
-  stop("Set ALA_EMAIL to an email address registered with the Atlas of Living Australia.", call. = FALSE)
+  stop("set ALA_EMAIL to an email address registered with Atlas of Living Australia", call. = FALSE)
 }
 
 taxa_path <- get_option("--taxa", "data/input/ala_taxa.csv")
