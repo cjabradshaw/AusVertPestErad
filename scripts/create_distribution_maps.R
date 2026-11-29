@@ -14,7 +14,7 @@ get_option <- function(name, default = NULL) {
 
 for (package in c("jpeg", "png", "terra", "rnaturalearth")) {
   if (!requireNamespace(package, quietly = TRUE)) {
-    stop(sprintf("Install the %s package before creating distribution maps.", package), call. = FALSE)
+    stop(sprintf("install %s package before creating distribution maps", package), call. = FALSE)
   }
 }
 
@@ -76,7 +76,7 @@ missing_taxa_columns <- setdiff(required_taxa_columns, names(taxa))
 if (length(missing_taxa_columns) > 0) {
   stop(
     sprintf(
-      "The taxa file is missing required columns: %s",
+      "taxa file missing required columns: %s",
       paste(missing_taxa_columns, collapse = ", ")
     ),
     call. = FALSE
@@ -271,10 +271,10 @@ for (index in seq_len(nrow(taxa))) {
       },
       if (has_rabbit_extent) "DCCEEW 2026 probable rabbit extent",
       if (has_camel_density) "2008 SoE camel density (animals/km2)",
-      if (has_cat_layer) "National landmass distribution proxy",
-      if (has_cat_layer || has_rabbit_layer) "Land-clipped ALA occupied 20 km cell",
+      if (has_cat_layer) "national landmass distribution proxy",
+      if (has_cat_layer || has_rabbit_layer) "land-clipped ALA occupied 20-km cell",
       if (show_points) "ALA occurrence record",
-      if (!has_cat_layer) "Occupied 20 km cell"
+      if (!has_cat_layer) "occupied 20-km cell"
     )
     legend_symbols <- c(
       if (has_deer_layer) c(15, 15),
