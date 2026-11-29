@@ -1,5 +1,5 @@
 # Australian vertebrate pest eradication cost scenarios
-<img align="right" src="www/vertpestcosticontransp.png" alt="vertebrate pests icon" width="130" style="margin-top: 20px">
+<img align="right" src="www/vertpestcosticontransp.png" alt="vertebrate pests icon" width="230" style="margin-top: 20px">
 
 Professor <a href="https://globalecologyflinders.com/people/#CJAB">Corey J. A. Bradshaw</a></br>
 <a href="https://globalecologyflinders.com">Global Ecology</a> | <em>Partuyarta Ngadluku Wardli Kuu</em></br>
