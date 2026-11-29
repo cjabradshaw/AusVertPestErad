@@ -1,12 +1,13 @@
 # mobilisation_monitoring_priors.R
-# Structured 2026-AUD priors for mobilisation and monitoring costs
-# Generated for the AusVertPestErad pipeline.
 #
-# Accounting boundaries:
-# - mobilisation: one-off programme establishment, hubs, campaign deployments,
-#   and specialist-system establishment.
-# - monitoring: baseline and repeated monitoring during active control.
-# - excludes low-density surveillance and formal verification/proof of freedom.
+# structured 2026-AUD priors for mobilisation and monitoring costs
+# generated for AusVertPestErad pipeline
+#
+# accounting boundaries:
+# - mobilisation: one-off program establishment, hubs, campaign deployments,
+#   and specialist-system establishment
+# - monitoring: baseline and repeated monitoring during active control
+# - excludes low-density surveillance and formal verification/proof of freedom
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -49,8 +50,8 @@ validate_lmh <- function(x, stems) {
   invisible(x)
 }
 
-# ---- Shared unit-cost priors: 2026 AUD ---------------------------------------
-# These are structured programme-design priors, not directly observed unit costs.
+# ---- shared unit-cost priors: 2026 AUD ---------------------------------------
+# these are structured program-design priors, not directly observed unit costs
 
 mobilisation_unit_priors <- tibble(
   component = c("national_setup", "regional_hub_setup",
@@ -78,7 +79,7 @@ monitoring_unit_priors <- tibble(
            1.0e6, 2.0e6, 3.0e6, 1.5e6, 2.0e6, 0.8e6, 0.30e6)
 )
 
-# ---- Taxon-specific mobilisation quantities ---------------------------------
+# ---- taxon-specific mobilisation quantities ---------------------------------
 
 mobilisation_quantity_priors <- tribble(
   ~analysis_unit, ~n_hubs_low, ~n_hubs_mode, ~n_hubs_high,
@@ -99,8 +100,8 @@ mobilisation_quantity_priors <- tribble(
   "cane_toads", 3,5,7,   20,60,150, 10,35,80,   3,10,25
 )
 
-# ---- Taxon-specific monitoring quantities -----------------------------------
-# active blocks are monitored per year; they are not the total occupied range.
+# ---- taxon-specific monitoring quantities -----------------------------------
+# active blocks monitored per year; they are not total occupied range
 
 monitoring_quantity_priors <- tribble(
   ~analysis_unit, ~years_low, ~years_mode, ~years_high,
@@ -124,7 +125,7 @@ monitoring_quantity_priors <- tribble(
   "cane_toads", 5,10,20,30,100,300,2,4,8,10000,"survey_cane_toad_block","sentinel",100,40,10, 0,0,1, 10,40,120
 )
 
-# ---- Draw functions -----------------------------------------------------------
+# ---- draw functions -----------------------------------------------------------
 
 draw_component <- function(tbl, component_name, n) {
   z <- filter(tbl, .data$component == .env$component_name)
@@ -243,7 +244,7 @@ summarise_cost_draws <- function(x, value) {
     )
 }
 
-# ---- Integration with scenario inputs ----------------------------------------
+# ---- integration with scenario inputs ----------------------------------------
 
 update_scenario_inputs <- function(scenario_inputs,
                                    mobilisation_draws,
@@ -262,7 +263,7 @@ update_scenario_inputs <- function(scenario_inputs,
     left_join(mon, by = "analysis_unit")
 }
 
-# ---- Example pipeline run -----------------------------------------------------
+# ---- example pipeline run -----------------------------------------------------
 
 run_fixed_cost_priors <- function(n = 10000, seed = 20261118,
                                   output_dir = "outputs") {
