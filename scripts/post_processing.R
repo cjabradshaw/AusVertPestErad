@@ -79,7 +79,6 @@ costXarea_plot <- ggplot(summ_dat, aes(x = sampled_area_km2_median, y = total_co
 costXarea_plot
 
 ## add mean body masses to summary data
-setwd("~/Documents/GitHub/AusVertPestErad/data/input/")
 dens_params <- read.csv("density_parameters.csv", header = T, stringsAsFactors = FALSE)
 head(dens_params)
 colnames(dens_params)
@@ -214,16 +213,16 @@ resolution_metres <- as.integer(get_option("--resolution-metres", "20000"))
 ## Australia in its original longitude-latitude CRS
 aus_ll <- terra::vect(rnaturalearth::ne_countries(country = "Australia", returnclass = "sf"))
 
-## reproject  Australian boundary
+## reproject Australian boundary
 aus_map <- terra::project(aus_ll, "EPSG:3577")
 
-## create a grid from  projected Australian extent
+## create a grid from projected Australian extent
 grid <- terra::rast(terra::ext(aus_map), resolution = resolution_metres, crs = "EPSG:3577")
 
-## optionally align  extent to complete grid cells
+## optionally align extent to complete grid cells
 grid <- terra::extend(grid, terra::ext(aus_map), snap = "out")
 
-## read the original species rasters
+## read original species rasters
 setwd("/Users/brad0317/Documents/GitHub/AusVertPestErad/data/output/spatial_layers/")
 banteng_map <- terra::rast("bos_javanicus_ala_occupied_cells.tif")
 buffalo_map <- terra::rast("bubalus_bubalis_ala_occupied_cells.tif")
@@ -238,7 +237,7 @@ cat_map <- terra::rast("cats_national_landmass_proxy.tif")
 rabbit_map <- terra::rast("rabbits_probable_extent.tif")
 cane_toad_map <- terra::rast("rhinella_marina_ala_occupied_cells.tif")
 
-## Project and align the goat raster to the EPSG:3577 template.
+## project and align goat raster to EPSG:3577 template
 ## "near" is appropriate for occupied/unoccupied categorical cells.
 banteng_aligned <- terra::project(banteng_map, grid, method = "near")
 buffalo_aligned <- terra::project(buffalo_map, grid, method = "near")
@@ -280,7 +279,7 @@ cat_aligned <- terra::mask(cat_aligned, aus_map)
 rabbit_aligned <- terra::mask(rabbit_aligned, aus_map)
 cane_toad_aligned <- terra::mask(cane_toad_aligned, aus_map)
 
-## If zero means unoccupied, convert it to NA so only occupied cells plot
+## if zero means unoccupied, convert to NA so only occupied cells plot
 banteng_aligned[banteng_aligned == 0] <- NA
 buffalo_aligned[buffalo_aligned == 0] <- NA
 camel_aligned[camel_aligned == 0] <- NA
@@ -381,7 +380,6 @@ plot(aus_map, add = TRUE, border = "black", lwd = 1.5)
 
 
 ## 12-panel distribution figure
-
 ## store  aligned rasters indesired panel order
 taxon_maps <- list(
   goats      = goat_aligned,
@@ -398,7 +396,7 @@ taxon_maps <- list(
   cane_toads = cane_toad_aligned
 )
 
-## Plotmath titles, allowing scientific names to be italicised
+## plotmath titles, allowing scientific names to be italicised
 taxon_titles <- list(
   expression(paste("goats (", italic("Capra hircus"), ")")),
   expression(paste("donkeys (", italic("Equus asinus"), ")")),
@@ -418,7 +416,7 @@ taxon_titles <- list(
 x_limits <- c(terra::xmin(aus_map), terra::xmax(aus_map))
 y_limits <- c(terra::ymin(aus_map), terra::ymax(aus_map))
 
-## Save the current graphical parameters
+## save current graphical parameters
 old_par <- par(no.readonly = TRUE)
 
 ## 3 rows X 4 columns
@@ -445,7 +443,7 @@ for (i in seq_along(taxon_maps)) {
     colNA = NA
   )
   
-  ## draw Australian coastline over the distribution raster
+  ## draw Australian coastline over distribution raster
   terra::plot(
     aus_map,
     add = TRUE,
