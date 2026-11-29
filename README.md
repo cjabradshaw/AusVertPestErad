@@ -1,4 +1,7 @@
 # Australian vertebrate pest eradication cost scenarios
+Professor Corey J. A. Bradshaw</br>
+Global Ecology | Partuyarta Ngadluku Wardli Kuu</br>
+Flinders University</br>
 
 Implements a R pipeline for comparing the order of magnitude costs, uncertainty, and likely tractability of continent-wide eradication scenarios for Australia's major vertebrate pest animals:
 
@@ -8,6 +11,9 @@ Implements a R pipeline for comparing the order of magnitude costs, uncertainty,
 - control-cost scenarios with costs increasing as density declines
 
 Outputs are screening scenarios, not predictive eradication budgets or survey-derived national population estimates.
+
+## accompanying paper
+Bradshaw, CJA, J Gough, S Farquhar, C Booth, B Page. Continental-scale management framework for estimating costs and tractability of widespread invasive-vertebrate removal. In preparation.
 
 ## requirements
 
