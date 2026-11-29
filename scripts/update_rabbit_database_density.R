@@ -1,7 +1,3 @@
-#!/usr/bin/env Rscript
-
-setwd("~/Documents/GitHub/AusVertPestErad")
-
 get_option <- function(name, default = NULL) {
   arguments <- commandArgs(trailingOnly = TRUE)
   prefix <- paste0(name, "=")
@@ -26,7 +22,7 @@ output_directory <- get_option(
 )
 
 if (!file.exists(database_path)) {
-  stop(sprintf("Missing rabbit abundance database: %s", database_path), call. = FALSE)
+  stop(sprintf("missing rabbit abundance database: %s", database_path), call. = FALSE)
 }
 
 abundance <- read.csv(
@@ -58,15 +54,15 @@ usable <- abundance[
     abundance$TransectWidth > 0,
 ]
 if (nrow(usable) < 20) {
-  stop("Too few abundance records have both counts and transect widths.", call. = FALSE)
+  stop("too few abundance records have both counts and transect widths", call. = FALSE)
 }
 
-# TransectWidth is treated as the total surveyed strip width in metres.
+# TransectWidth treated as total surveyed strip width in metres
 usable$density_per_km2 <- usable$RabbitsPerKm /
   (usable$TransectWidth / 1000)
 
-# Avoid repeated visits and transects dominating the national screening
-# distribution by reducing each 10-km grid cell to its median density.
+# avoid repeated visits and transects dominating national screening
+# distribution by reducing each 10-km grid cell to its median density
 grid_density <- aggregate(
   density_per_km2 ~ AustraliaUTMGrid10Km_ID,
   data = usable,
@@ -83,7 +79,7 @@ quantiles <- quantile(
   type = 7
 )
 if (!all(is.finite(quantiles)) || quantiles[[1]] <= 0) {
-  stop("Rabbit database quantiles did not produce a positive low density.", call. = FALSE)
+  stop("rabbit database quantiles did not produce positive low density", call. = FALSE)
 }
 
 dir.create(output_directory, recursive = TRUE, showWarnings = FALSE)
@@ -122,6 +118,6 @@ write.csv(
 )
 
 cat(sprintf(
-  "Rabbit database density scenarios: %.2f / %.2f / %.2f animals per km2\n",
+  "rabbit database density scenarios: %.2f / %.2f / %.2f animals per km2\n",
   quantiles[[1]], quantiles[[2]], quantiles[[3]]
 ))
