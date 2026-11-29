@@ -133,10 +133,10 @@ if (any(!is.finite(density_parameters$adult_mass_kg)) ||
     any(!is.finite(density_parameters$adult_mass_se_kg)) ||
     any(density_parameters$adult_mass_kg <= 0) ||
     any(density_parameters$adult_mass_se_kg < 0)) {
-  stop("Adult masses must be finite and positive, with non-negative standard errors.", call. = FALSE)
+  stop("adult masses must be finite and positive, with non-negative standard errors", call. = FALSE)
 }
 if (anyDuplicated(density_parameters$scientific_name)) {
-  stop("Density parameters must contain one row per scientific_name.", call. = FALSE)
+  stop("density parameters must contain 1 row per scientific_name", call. = FALSE)
 }
 
 density_parameters <- merge(
@@ -147,7 +147,7 @@ density_parameters <- merge(
   sort = FALSE
 )
 if (anyNA(density_parameters$density_method)) {
-  stop("Every configured taxon must have density parameters.", call. = FALSE)
+  stop("every configured taxon must have density parameters", call. = FALSE)
 }
 adult_mass_priors <- unique(
   density_parameters[
@@ -156,7 +156,7 @@ adult_mass_priors <- unique(
 )
 if (anyDuplicated(adult_mass_priors$analysis_unit)) {
   stop(
-    "Adult mass priors must be consistent within each analysis unit.",
+    "adult mass priors must be consistent within each analysis unit",
     call. = FALSE
   )
 }
@@ -173,7 +173,7 @@ adult_mass_prior_rows <- match(
   adult_mass_priors$analysis_unit
 )
 if (anyNA(adult_mass_prior_rows)) {
-  stop("Every scenario analysis unit must have adult mass priors.", call. = FALSE)
+  stop("every scenario analysis unit must have adult mass priors", call. = FALSE)
 }
 density_parameters$density_low_per_km2 <-
   density_parameters$direct_density_low_per_km2
@@ -194,7 +194,7 @@ unit_density <- aggregate(
 )
 scenario_density_rows <- match(scenarios$analysis_unit, unit_density$analysis_unit)
 if (anyNA(scenario_density_rows)) {
-  stop("Every scenario analysis unit must have density parameters.", call. = FALSE)
+  stop("every scenario analysis unit must have density parameters", call. = FALSE)
 }
 scenarios[
   c("density_low_per_km2", "density_mode_per_km2", "density_high_per_km2")
@@ -218,7 +218,7 @@ required_columns(
 )
 if (anyDuplicated(functional_response_priors$analysis_unit)) {
   stop(
-    "Functional-response priors must contain one row per analysis unit.",
+    "functional-response priors must contain 1 row per analysis unit",
     call. = FALSE
   )
 }
@@ -228,7 +228,7 @@ prior_rows <- match(
 )
 if (anyNA(prior_rows)) {
   stop(
-    "Functional-response priors contain an unknown analysis unit.",
+    "functional-response priors contain an unknown analysis unit",
     call. = FALSE
   )
 }
@@ -254,7 +254,7 @@ missing_distribution_columns <- setdiff(
 if (length(missing_distribution_columns) > 0) {
   stop(
     sprintf(
-      "The authoritative distribution file is missing required columns: %s",
+      "authoritative distribution file missing required columns: %s",
       paste(missing_distribution_columns, collapse = ", ")
     ),
     call. = FALSE
@@ -262,14 +262,14 @@ if (length(missing_distribution_columns) > 0) {
 }
 if (anyDuplicated(authoritative_distributions$analysis_unit)) {
   stop(
-    "The authoritative distribution file must contain one row per analysis unit.",
+    "authoritative distribution file must contain 1 row per analysis unit",
     call. = FALSE
   )
 }
 scenario_rows <- match(authoritative_distributions$analysis_unit, scenarios$analysis_unit)
 if (anyNA(scenario_rows)) {
   stop(
-    "The authoritative distribution file contains analysis units absent from the scenario file.",
+    "authoritative distribution file contains analysis units absent from scenario file",
     call. = FALSE
   )
 }
@@ -285,7 +285,7 @@ if (
   any(authoritative_areas[, 2] > authoritative_areas[, 3])
 ) {
   stop(
-    "Authoritative distribution areas must be positive and ordered low, mode, high.",
+    "authoritative distribution areas must be positive and ordered low, mode, high.",
     call. = FALSE
   )
 }
@@ -318,14 +318,14 @@ required_columns(
 )
 if (anyDuplicated(helicopter_configurations$helicopter_configuration) ||
     anyDuplicated(helicopter_taxa$analysis_unit)) {
-  stop("Helicopter configurations and taxon mappings must be unique.", call. = FALSE)
+  stop("helicopter configurations and taxon mappings must be unique", call. = FALSE)
 }
 helicopter_taxa_rows <- match(
   scenarios$analysis_unit,
   helicopter_taxa$analysis_unit
 )
 if (anyNA(helicopter_taxa_rows)) {
-  stop("Every scenario analysis unit must have a helicopter configuration.", call. = FALSE)
+  stop("every scenario analysis unit must have helicopter configuration", call. = FALSE)
 }
 scenarios$helicopter_configuration <- helicopter_taxa$helicopter_configuration[
   helicopter_taxa_rows
@@ -335,7 +335,7 @@ helicopter_config_rows <- match(
   helicopter_configurations$helicopter_configuration
 )
 if (anyNA(helicopter_config_rows)) {
-  stop("Every mapped helicopter configuration must have a configuration row.", call. = FALSE)
+  stop("every mapped helicopter configuration must have a configuration row", call. = FALSE)
 }
 helicopter_rates <- as.matrix(
   helicopter_configurations[
@@ -353,7 +353,7 @@ if (
   any(helicopter_rates[, 2] > helicopter_rates[, 3])
 ) {
   stop(
-    "Helicopter hourly configuration rates must be finite, non-negative, and ordered.",
+    "helicopter hourly configuration rates must be finite, non-negative, and ordered",
     call. = FALSE
   )
 }
@@ -372,14 +372,14 @@ required_columns(
   helicopter_effort_priors_path
 )
 if (anyDuplicated(helicopter_effort_priors$analysis_unit)) {
-  stop("Helicopter effort priors must contain one row per analysis unit.", call. = FALSE)
+  stop("helicopter effort priors must contain 1 row per analysis unit", call. = FALSE)
 }
 effort_prior_rows <- match(
   scenarios$analysis_unit,
   helicopter_effort_priors$analysis_unit
 )
 if (anyNA(effort_prior_rows)) {
-  stop("Every scenario analysis unit must have helicopter effort priors.", call. = FALSE)
+  stop("every scenario analysis unit must have helicopter effort priors", call. = FALSE)
 }
 effort_rates <- as.matrix(
   helicopter_effort_priors[c("hours_low", "hours_mode", "hours_high")]
@@ -391,7 +391,7 @@ if (
   any(effort_rates[, 2] > effort_rates[, 3])
 ) {
   stop(
-    "Helicopter effort priors must be finite, non-negative, and ordered.",
+    "helicopter effort priors must be finite, non-negative, and ordered",
     call. = FALSE
   )
 }
@@ -416,14 +416,14 @@ required_columns(
   operational_cost_priors_path
 )
 if (anyDuplicated(operational_cost_priors$analysis_unit)) {
-  stop("Operational cost priors must contain one row per analysis unit.", call. = FALSE)
+  stop("operational cost priors must contain 1 row per analysis unit", call. = FALSE)
 }
 operational_prior_rows <- match(
   scenarios$analysis_unit,
   operational_cost_priors$analysis_unit
 )
 if (anyNA(operational_prior_rows)) {
-  stop("Every scenario analysis unit must have operational cost priors.", call. = FALSE)
+  stop("every scenario analysis unit must have operational cost priors", call. = FALSE)
 }
 validate_triangular_parameters(
   operational_cost_priors,
@@ -453,10 +453,10 @@ required_columns(
   operational_rate_priors_path
 )
 if (anyDuplicated(operational_rate_priors$resource)) {
-  stop("Operational rate priors must contain one row per resource.", call. = FALSE)
+  stop("operational rate priors must contain 1 row per resource", call. = FALSE)
 }
 if (!all(c("vehicle", "labour") %in% operational_rate_priors$resource)) {
-  stop("Operational rate priors must include vehicle and labour rows.", call. = FALSE)
+  stop("operational rate priors must include vehicle and labour rows", call. = FALSE)
 }
 validate_triangular_parameters(
   operational_rate_priors,
@@ -560,7 +560,7 @@ if (length(missing_benchmark_columns) > 0) {
 benchmark_rows <- match(cost_benchmarks$analysis_unit, summary$analysis_unit)
 if (anyNA(benchmark_rows)) {
   stop(
-    "The cost benchmark file contains analysis units absent from the scenario file.",
+    "cost benchmark file contains analysis units absent from scenario file",
     call. = FALSE
   )
 }
