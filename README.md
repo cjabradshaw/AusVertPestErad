@@ -189,21 +189,9 @@ mobilisation and monitoring draws come from `data/input/mobilisation_monitoring_
 
 ## temporal ungulate reduction screen
 
-The tracked stand-alone temporal analysis in
-`scripts/temporal_ungulate_reduction.R` estimates the time and screening cost
-of reducing deer, buffalo, horses, donkeys, camels, and goats to specified
-fractions of national N<sub>0</sub>. Banteng is excluded from this temporal
-component. It reads authoritative population inputs from
-`data/output/scenario_inputs_used.csv`, species-specific recruitment priors
-from `data/input/temporal_ungulate_growth_priors.csv`, and species-specific
-annual harvest priors from
-`data/input/temporal_ungulate_removal_priors.csv`.
+Because instantaneous removals are not realistic, adding a temporal component to the implementation of removal programs means that intrinsic population growth will occur during the period of removal. Therefore, the tracked stand-alone temporal analysis in `scripts/temporal_ungulate_reduction.R` estimates the time and screening cost of reducing species with reasonable estimates of population growth rate and some historical data on local removals (deer, buffalo, horses, donkeys, camels, and goats) to specified fractions of national <em>N</em><sub>0</sub>. This section reads authoritative population inputs from `data/output/scenario_inputs_used.csv`, species-specific recruitment priors from `data/input/temporal_ungulate_growth_priors.csv`, and species-specific annual harvest priors from `data/input/temporal_ungulate_removal_priors.csv`.
 
-Harvest priors are converted to annual proportional removal rates by dividing
-each low/mode/high harvest by its suggested reference population. The sampled
-rate is then applied to each simulated national N<sub>0</sub>. Recruitment is
-sampled independently from the triangular growth priors. Coordination scale
-factors, target fractions, and horizons can be changed without modifying the
+Harvest priors are converted to annual proportional removal rates by dividing each low/mode/high harvest by its suggested reference population. The sampled rate is then applied to each simulated national <em>N</em><sub>0</sub>. Recruitment is sampled independently from the triangular growth priors. Coordination scale factors, target fractions, and horizons can be changed without modifying the
 main cost pipeline.
 
 Run:
@@ -217,11 +205,7 @@ Rscript scripts/temporal_ungulate_reduction.R \
   --output=data/output/temporal_ungulate_reduction
 ```
 
-The script writes target-attainment summaries, required annual cull rates, and
-conditional horizon-cost estimates. Generated outputs remain local-only and
-are excluded by `.gitignore`; the script and lightweight prior tables are
-versioned. The previous deer-only and large-vertebrate READMEs are retained
-under `legacy/`.
+The script writes target-attainment summaries, required annual cull rates, and conditional horizon-cost estimates.
 
 ## evidence and implementation constraints
 
