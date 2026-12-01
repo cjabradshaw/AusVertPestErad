@@ -29,7 +29,8 @@
 /data/input/parameter_provenance_ledger.csv
 /data/input/national_distribution_source_audit.csv
 
-# legacy local deer temporal analysis
+# legacy files
+/legacy/
 /README_temporal_deer_reduction.md
 /scripts/temporal_deer_reduction.R
 /data/input/deer_temporal_removal_priors.csv
