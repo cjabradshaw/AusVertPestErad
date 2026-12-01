@@ -1,0 +1,7 @@
+analysis_unit,growth_rate_low,growth_rate_mode,growth_rate_high
+deer,0.08,0.17,0.30
+buffalo,0.08,0.10,0.18
+horses,0.05,0.10,0.20
+donkeys,0.15,0.25,0.28
+camels,0.05,0.08,0.10
+goats,0.20,0.50,0.75

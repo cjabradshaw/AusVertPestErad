@@ -29,11 +29,14 @@
 /data/input/parameter_provenance_ledger.csv
 /data/input/national_distribution_source_audit.csv
 
-# stand-alone local deer temporal analysis
+# legacy local deer temporal analysis
 /README_temporal_deer_reduction.md
 /scripts/temporal_deer_reduction.R
 /data/input/deer_temporal_removal_priors.csv
 /data/output/temporal_deer_reduction/
+
+# tracked ungulate temporal analysis outputs
+/data/output/temporal_ungulate_reduction/
 
 # local operating-system and R session files
 .DS_Store
