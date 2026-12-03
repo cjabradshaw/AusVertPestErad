@@ -39,6 +39,12 @@
 # tracked ungulate temporal analysis outputs
 /data/output/temporal_ungulate_reduction/
 
+# local deer population sensitivity analysis
+/README_temporal_deer_population_sensitivity.md
+/scripts/temporal_deer_population_sensitivity.R
+/data/input/temporal_deer_population_scenarios.csv
+/data/output/temporal_deer_population_sensitivity/
+
 # local operating-system and R session files
 .DS_Store
 .Rhistory
