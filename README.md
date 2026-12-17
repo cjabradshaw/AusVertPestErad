@@ -150,6 +150,16 @@ Camel map additionally overlays locally stored 2016 State of the Environment 200
 
 `data/input/cost_validation_benchmarks.csv` holds program benchmarks that validate cost structure without becoming national parameter values. Kangaroo Island pig program benchmark written to `cost_validation_benchmark_comparison.csv` on every run. Its implied cost per pig reflects a small-island eradication and proof-of-freedom program, and must not be used as a continent-wide unit cost.
 
+### Flinders Island pig sub-analysis
+
+The standalone `scripts/flinders_island_pig_subanalysis.R` estimates a screening cost for eradicating an assumed 2,500–3,500 resident pigs from Flinders Island using three- and four-section west-east pig-proof fence layouts. It reuses pig operational and functional-response draws from the national cost pipeline, but anchors local mobilisation and monitoring to the Kangaroo Island programme benchmark after subtracting estimated pig-removal operations and proof-of-freedom costs. Fence capital and maintenance costs are added separately. Strzelecki National Park is modelled as the final section; the `fire_reduction` prior applies a 50–90% reduction in pigs remaining after a large fire, while `park_helicopter_hours_fraction_after_fire` represents improved thermal-aerial visibility.
+
+```sh
+Rscript scripts/flinders_island_pig_subanalysis.R
+```
+
+The national 5-km relative-intensity raster is reported in a separate audit output only. It is not converted into an absolute Flinders Island population because its metadata explicitly excludes local-scale control planning and states that intensity is relative rather than absolute. Screening assumptions are in `data/input/flinders_island_pig_subanalysis.csv`.
+
 ```sh
 Rscript scripts/run_pipeline.R \
   --input=data/input/scenarios.csv \

@@ -43,6 +43,12 @@
 /README_temporal_deer_population_sensitivity.md
 /scripts/temporal_deer_population_sensitivity.R
 /data/input/temporal_deer_population_scenarios.csv
+
+# private Flinders Island pig sub-analysis
+/data/input/FlindersIsl/
+/data/input/flinders_island_pig_subanalysis.csv
+/scripts/flinders_island_pig_subanalysis.R
+/data/output/flinders_island_pig_subanalysis/
 /data/output/temporal_deer_population_sensitivity/
 
 # Flinders Island sub-analysis
