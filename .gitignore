@@ -45,6 +45,9 @@
 /data/input/temporal_deer_population_scenarios.csv
 /data/output/temporal_deer_population_sensitivity/
 
+# Flinders Island sub-analysis
+/data/input/FlindersIsl/*
+
 # local operating-system and R session files
 .DS_Store
 .Rhistory
